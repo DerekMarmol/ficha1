@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fichas de Apoyo - RSAN</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 0.9em;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .card-icon {
+            font-size: 2em;
+            margin-right: 12px;
+        }
+
+        .card-title {
+            font-size: 1.3em;
+            color: #2a5298;
+            font-weight: 600;
+        }
+
+        .card-content {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #856404;
+        }
+
+        .list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .list li:before {
+            content: "▸";
+            position: absolute;
+            left: 5px;
+            color: #2a5298;
+            font-weight: bold;
+        }
+
+        .important {
+            background: #ffe6e6;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #dc3545;
+            margin: 10px 0;
+        }
+
+        .success {
+            background: #d4edda;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+            margin: 10px 0;
+        }
+
+        .info {
+            background: #d1ecf1;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #17a2b8;
+            margin: 10px 0;
+        }
+
+        .table {
+            width: 100%;
+            margin: 10px 0;
+            border-collapse: collapse;
+        }
+
+        .table th {
+            background: #2a5298;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .table td {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .nav-buttons {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.9);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .nav-btn:active {
+            transform: scale(0.95);
+        }
+
+        .counter {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.9);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #2a5298;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        strong {
+            color: #2a5298;
+        }
+    </style>
+</head>
+<body>
+    <div class="counter">
+        <span id="currentCard">1</span> / <span id="totalCards">12</span>
+    </div>
+
+    <div class="container" id="cardsContainer">
+        <!-- Ficha 1: Problemática -->
+        <div class="card" data-card="1">
+            <div class="card-header">
+                <div class="card-icon">🏘️</div>
+                <div class="card-title">Problemática General</div>
+            </div>
+            <div class="card-content">
+                <div class="important">
+                    <strong>Residencial San Francisco</strong>
+                    <br>Zona 8, Mixco, Guatemala
+                    <br><strong>420 viviendas</strong>
+                </div>
+                <p><strong>Administradora:</strong> Lic. Leyla del Cid</p>
+                <p style="margin-top: 10px;"><strong>Problema actual:</strong> Usa Excel pero ya no puede dar información certera e inmediata a las juntas directivas.</p>
+                <div class="success" style="margin-top: 15px;">
+                    <strong>Solución:</strong> Sistema ARSAN-F
+                    <br>(Administración de Residenciales San Francisco)
+                </div>
+            </div>
+        </div>
+
+        <!-- Ficha 2: Prioridades -->
+        <div class="card hidden" data-card="2">
+            <div class="card-header">
+                <div class="card-icon">🎯</div>
+                <div class="card-title">2 Prioridades Principales</div>
+            </div>
+            <div class="card-content">
+                <div class="important">
+                    <strong>1. Seguridad de habitantes</strong>
+                    <ul class="list" style="margin-top: 10px;">
+                        <li>Control de visitantes</li>
+                        <li>Registro de guardias</li>
+                        <li>Registro de vehículos</li>
+                        <li>Personas no gratas</li>
+                    </ul>
+                </div>
+                <div class="success" style="margin-top: 15px;">
+                    <strong>2. Pagos de mantenimiento</strong>
+                    <ul class="list" style="margin-top: 10px;">
+                        <li>Cuota mensual Q480.00</li>
+                        <li>Estados de cuenta</li>
+                        <li>Multas</li>
+                        <li>Recibos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ficha 3: ¿Qué es un Cluster? -->
+        <div class="card hidden" data-card="3">
+            <div class="card-header">
+                <div class="card-icon">🏢</div>
+                <div class="card-title">¿Qué es un Cluster?</div>
+            </div>
+            <div class="card-content">
+                <div class="info">
+                    <strong>Cluster = Bloque de viviendas</strong>
+                    <br>Agrupación de casas identificada por un nombre único
+                </div>
+                <table class="table" style="margin-top: 15px;">
+                    <thead>
+                        <tr>
+                            <th>Cluster</th>
+                            <th>Casas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Andalucía</td><td>90</td></tr>
+                        <tr><td>Bernarda</td><td>88</td></tr>
+                        <tr><td>Catalina</td><td>98</td></tr>
+                        <tr><td>Diana I</td><td>35</td></tr>
+                        <tr><td>Diana II</td><td>35</td></tr>
+                        <tr><td>Esmeralda</td><td>74</td></tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 10px;"><strong>Importante:</strong> Los números de casa se repiten entre clusters.</p>
+            </div>
+        </div>
+
+        <!-- Ficha 4: Junta Directiva -->
+        <div class="card hidden" data-card="4">
+            <div class="card-header">
+                <div class="card-icon">👥</div>
+                <div class="card-title">Junta Directiva</div>
+            </div>
+            <div class="card-content">
+                <p><strong>Cada cluster tiene su propia junta directiva</strong></p>
+                <ul class="list">
+                    <li>Presidente</li>
+                    <li>Vicepresidente</li>
+                    <li>Tesorero</li>
+                    <li>Secretario</li>
+                </ul>
+                <div class="important" style="margin-top: 15px;">
+                    <strong>Reglas:</strong>
+                    <ul class="list">
+                        <li>Elección anual</li>
+                        <li>Solo propietarios pueden participar</li>
+                        <li>Inquilinos NO pueden ser parte</li>
+                        <li>Se encargan del cobro de cuotas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ficha 5: Censo -->
+        <div class="card hidden" data-card="5">
+            <div class="card-header">
+                <div class="card-icon">📊</div>
+                <div class="card-title">Censo Poblacional</div>
+            </div>
+            <div class="card-content">
+                <div class="info">
+                    <strong>Cada 2 años</strong> se realiza censo
+                </div>
+                <p style="margin-top: 15px;"><strong>Información requerida:</strong></p>
+                <div style="margin-top: 10px;">
+                    <strong>Propietario:</strong>
+                    <ul class="list">
+                        <li>Nombre completo</li>
+                        <li>DPI</li>
+                        <li>Teléfono</li>
+                    </ul>
+                </div>
+                <div style="margin-top: 10px;">
+                    <strong>Inquilino:</strong>
+                    <ul class="list">
+                        <li>Nombre completo</li>
+                        <li>DPI</li>
+                        <li>Teléfono</li>
+                    </ul>
+                </div>
+                <p style="margin-top: 10px;"><strong>También:</strong> Casas desocupadas y alquiladas</p>
+            </div>
+        </div>
+
+        <!-- Ficha 6: Cuota de Mantenimiento -->
+        <div class="card hidden" data-card="6">
+            <div class="card-header">
+                <div class="card-icon">💰</div>
+                <div class="card-title">Cuota de Mantenimiento</div>
+            </div>
+            <div class="card-content">
+                <div class="important">
+                    <strong>Pago obligatorio:</strong> Primeros 10 días del mes
+                </div>
+                <table class="table" style="margin-top: 15px;">
+                    <thead>
+                        <tr>
+                            <th>Concepto</th>
+                            <th>Valor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Agua</td><td>Q210.00</td></tr>
+                        <tr><td>Jardinería</td><td>Q80.00</td></tr>
+                        <tr><td>Seguridad</td><td>Q115.00</td></tr>
+                        <tr><td>Administración</td><td>Q75.00</td></tr>
+                        <tr><td><strong>TOTAL</strong></td><td><strong>Q480.00</strong></td></tr>
+                    </tbody>
+                </table>
+                <div class="success" style="margin-top: 15px;">
+                    <strong>Formas de pago:</strong>
+                    <br>Efectivo, cheque, transferencia, POS, planilla
+                </div>
+            </div>
+        </div>
+
+        <!-- Ficha 7: Multas -->
+        <div class="card hidden" data-card="7">
+            <div class="card-header">
+                <div class="card-icon">⚠️</div>
+                <div class="card-title">Sistema de Multas</div>
+            </div>
+            <div class="card-content">
+                <div class="important">
+                    <strong>Desechos de mascotas</strong>
+                    <br>No recoger heces fecales: <span class="highlight">Q200.00</span>
+                </div>
+                <div class="important" style="margin-top: 10px;">
+                    <strong>Desorden</strong>
+                    <br>Ruido hasta altas horas: <span class="highlight">Q175.00</span>
+                </div>
+                <div class="important" style="margin-top: 10px;">
+                    <strong>Exceso de agua</strong>
+                    <br>Sobre límite de consumo: <span class="highlight">Q300.00</span>
+                </div>
+                <p style="margin-top: 15px;"><strong>El sistema debe:</strong></p>
+                <ul class="list">
+                    <li>Registrar casas multadas</li>
+                    <li>Controlar pagos de multas</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Ficha 8: Seguridad - Guardias -->
+        <div class="card hidden" data-card="8">
+            <div class="card-header">
+                <div class="card-icon">🛡️</div>
+                <div class="card-title">Guardias de Seguridad</div>
+            </div>
+            <div class="card-content">
+                <div class="important">
+                    <strong>Restricción municipal:</strong>
+                    <br>Máximo 24 horas seguidas de turno
+                </div>
+                <p style="margin-top: 15px;"><strong>Estructura:</strong></p>
+                <ul class="list">
+                    <li>Garita por cada cluster</li>
+                    <li>Garita principal</li>
+                    <li>Policía "rondín" supervisa</li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Datos a registrar:</strong></p>
+                <ul class="list">
+                    <li>Nombre completo</li>
+                    <li>DPI</li>
+                    <li>Teléfono</li>
+                    <li>Turno asignado</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Ficha 9: Visitantes -->
+        <div class="card hidden" data-card="9">
+            <div class="card-header">
+                <div class="card-icon">🚶</div>
+                <div class="card-title">Registro de Visitantes</div>
+            </div>
+            <div class="card-content">
+                <div class="info">
+                    Se registra en <strong>garita principal</strong>
+                </div>
+                <p style="margin-top: 15px;"><strong>Información requerida:</strong></p>
+                <ul class="list">
+                    <li>Nombre completo</li>
+                    <li>DPI / Licencia</li>
+                    <li>Teléfono</li>
+                    <li>Casa que visita (cluster + número)</li>
+                    <li>Motivo de visita</li>
+                    <li>Fecha/hora ingreso</li>
+                    <li>Fecha/hora retiro</li>
+                </ul>
+                <div class="important" style="margin-top: 15px;">
+                    <strong>¡IMPORTANTE!</strong>
+                    <br>Verificar que NO esté en lista de personas no gratas
+                </div>
+            </div>
+        </div>
+
+        <!-- Ficha 10: Vehículos -->
+        <div class="card hidden" data-card="10">
+            <div class="card-header">
+                <div class="card-icon">🚗</div>
+                <div class="card-title">Control de Vehículos</div>
+            </div>
+            <div class="card-content">
+                <div class="success">
+                    <strong>Máximo 4 vehículos gratis</strong>
+                    <br>Del 5to en adelante: <span class="highlight">Q150.00 c/u</span>
+                </div>
+                <p style="margin-top: 15px;"><strong>Datos del vehículo:</strong></p>
+                <ul class="list">
+                    <li>Marca (Toyota, Nissan, Kia)</li>
+                    <li>Línea (Corolla, Tercel, RAV4)</li>
+                    <li>Año</li>
+                    <li>Color</li>
+                    <li>Placa</li>
+                    <li>Número de tarjeta (talanquera)</li>
+                </ul>
+                <div class="important" style="margin-top: 15px;">
+                    <strong>Lista de vehículos no permitidos</strong>
+                    <br>Verificar placa antes de permitir ingreso
+                </div>
+            </div>
+        </div>
+
+        <!-- Ficha 11: Entidades Clave -->
+        <div class="card hidden" data-card="11">
+            <div class="card-header">
+                <div class="card-icon">🗃️</div>
+                <div class="card-title">Entidades Clave del Sistema</div>
+            </div>
+            <div class="card-content">
+                <div class="success">
+                    <strong>RESIDENCIA</strong> - Entidad central
+                    <br><small>Todo gira alrededor de la residencia</small>
+                </div>
+                <p style="margin-top: 15px;"><strong>Otras entidades importantes:</strong></p>
+                <ul class="list">
+                    <li><strong>Cluster:</strong> Agrupa residencias</li>
+                    <li><strong>Propietario:</strong> Dueño legal</li>
+                    <li><strong>Inquilino:</strong> Rentador (opcional)</li>
+                    <li><strong>Vehículo:</strong> Hasta 4 sin cargo extra</li>
+                    <li><strong>PagosMantenimiento:</strong> Q480/mes</li>
+                    <li><strong>Multa:</strong> Sanciones económicas</li>
+                    <li><strong>Visitante:</strong> Control de acceso</li>
+                    <li><strong>Guardia:</strong> Personal de seguridad</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Ficha 12: Consultas Importantes -->
+        <div class="card hidden" data-card="12">
+            <div class="card-header">
+                <div class="card-icon">🔍</div>
+                <div class="card-title">Consultas Más Importantes</div>
+            </div>
+            <div class="card-content">
+                <p><strong>Top consultas del sistema:</strong></p>
+                <div class="info" style="margin-top: 10px;">
+                    <strong>1. Vivienda más atrasada en pagos</strong>
+                    <br><small>Para cobros prioritarios</small>
+                </div>
+                <div class="info" style="margin-top: 10px;">
+                    <strong>2. Estado de cuenta por propietario</strong>
+                    <br><small>¿Cuánto deben?</small>
+                </div>
+                <div class="info" style="margin-top: 10px;">
+                    <strong>3. Visitantes del día</strong>
+                    <br><small>Control de seguridad</small>
+                </div>
+                <div class="info" style="margin-top: 10px;">
+                    <strong>4. Personas/vehículos no gratos</strong>
+                    <br><small>Verificar antes de permitir ingreso</small>
+                </div>
+                <div class="info" style="margin-top: 10px;">
+                    <strong>5. Historial de junta directiva</strong>
+                    <br><small>Quién ha sido presidente</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="prevCard()">⬅️ Anterior</button>
+        <button class="nav-btn" onclick="nextCard()">Siguiente ➡️</button>
+    </div>
+
+    <script>
+        let currentCard = 1;
+        const totalCards = 12;
+        
+        document.getElementById('totalCards').textContent = totalCards;
+
+        function showCard(cardNumber) {
+            document.querySelectorAll('.card').forEach(card => {
+                card.classList.add('hidden');
+            });
+            
+            const card = document.querySelector(`[data-card="${cardNumber}"]`);
+            if (card) {
+                card.classList.remove('hidden');
+                card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            
+            document.getElementById('currentCard').textContent = cardNumber;
+        }
+
+        function nextCard() {
+            if (currentCard < totalCards) {
+                currentCard++;
+                showCard(currentCard);
+            }
+        }
+
+        function prevCard() {
+            if (currentCard > 1) {
+                currentCard--;
+                showCard(currentCard);
+            }
+        }
+
+        // Navegación con teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextCard();
+            if (e.key === 'ArrowLeft') prevCard();
+        });
+
+        // Navegación con swipe en móvil
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) nextCard();
+            if (touchEndX > touchStartX + 50) prevCard();
+        }
+
+        // Mostrar primera tarjeta al cargar
+        showCard(1);
+    </script>
+</body>
+</html>
